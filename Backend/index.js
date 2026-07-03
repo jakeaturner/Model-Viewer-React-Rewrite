@@ -1,5 +1,7 @@
 // Entry Point of the API server
 
+require('dotenv').config();
+
 const express = require('express');
 const cors = require('cors');
 const multer = require('multer');
@@ -12,12 +14,12 @@ const app = express();
 const Pool = require('pg').Pool;
 
 const pool = new Pool({
-    user: 'postgres',
-    host: 'localhost',
-    database: 'tempbackend',
-    password: 'Pw4admin',
+    user: process.env.DB_USER,
+    host: process.env.DB_HOST,
+    database: process.env.DB_NAME,
+    password: process.env.DB_PASSWORD,
     dialect: 'postgres',
-    port: 5432
+    port: process.env.DB_PORT,
 });
 
 const upload = multer({ dest: './../public/images/', limits: { fileSize: 10 * 1024 * 1024 } });
